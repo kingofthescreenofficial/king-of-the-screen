@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="King of the Screen — an interactive preview. One screen. One king.">
+  <meta name="robots" content="noindex"><title>KOTS — King of the Screen</title>
+  <link rel="stylesheet" href="./styles.css"><script type="module" src="./app.js"></script>
+</head>
+<body>
+<a class="skip" href="#screen">Skip to screen</a>
+<div class="demo-notice">INTERACTIVE DEMO <span>No wallet connection. No payments. Resets on refresh.</span>
+</div>
+<div class="shell">
+<header><a class="wordmark" href="./" aria-label="King of the Screen home">KOTS<span>KING OF<br>THE SCREEN</span></a>
+<nav aria-label="Main"><a href="#history">History</a>
+<button class="outline" data-open>Try a capture <span aria-hidden="true">↗</span>
+</button>
+</nav>
+</header>
+<main>
+<div class="title-row">
+<h1>One screen.<br>One king.</h1><p>Your name. Your message. Your moment.<br>Stay on screen until the next capture.</p>
+</div>
+<section aria-label="Current screen" id="screen" class="screen">
+<div class="screen-top"><span id="screen-label">THRONE AVAILABLE</span><span>KOTS / 001</span>
+</div>
+<div class="screen-content"><p class="screen-number" aria-hidden="true">01</p>
+<h2 id="king-name">Be the first.</h2><p id="king-message">This screen could be yours.</p><a id="king-link" hidden target="_blank" rel="noopener noreferrer ugc"></a>
+</div>
+<div class="screen-bottom"><span id="reign-label">No captures yet</span><span>ONE PLACE. OPEN TO EVERYONE.</span>
+</div>
+</section>
+<section class="capture-bar" aria-label="Next capture">
+<div><span class="label">NEXT CAPTURE</span><strong><span id="price">1</span> <small>USDC</small></strong>
+</div><p>Take the screen.<br>Become part of its history.</p>
+<button class="primary" data-open id="capture-action">Try a capture <span aria-hidden="true">↗</span>
+</button>
+</section>
+<section class="treasury" aria-labelledby="treasury-title">
+<div>
+<h2 id="treasury-title">The road to one million.</h2><p>100% of each purchase goes to one treasury wallet.</p>
+</div>
+<div class="treasury-total"><strong id="treasury">0</strong><span> / 1,000,000 USDC</span>
+</div>
+<progress id="progress" max="1000000" value="0" aria-label="Demo treasury progress">
+</progress><p class="small">Demo totals only. Purchases buy screen placement, not financial returns. No NFT in this version.</p>
+</section>
+<section id="history" class="history" aria-labelledby="history-title">
+<div class="section-heading">
+<h2 id="history-title">Screen history</h2><span id="capture-count">00 CAPTURES</span>
+</div>
+<div id="history-list"><p class="empty">An empty throne. An unwritten history.<br><span>Make the first demo capture to see your record here.</span></p>
+</div>
+</section>
+<section class="rules">
+<h2>A simple succession.</h2>
+<ol>
+<li><b>01</b>
+<div>
+<h3>Make it yours</h3><p>Add your name, a message and an optional link.</p>
+</div>
+</li>
+<li><b>02</b>
+<div>
+<h3>Claim your moment</h3><p>In the full version, content review comes before a wallet transaction.</p>
+</div>
+</li>
+<li><b>03</b>
+<div>
+<h3>Hold the screen</h3><p>Stay until the next successful capture. The capture that reaches the goal closes the succession.</p>
+</div>
+</li>
+</ol>
+</section>
+</main>
+<footer><b>KOTS</b><p>Development preview · No real purchases</p><span>Built for a moment.<br>Remembered in the history.</span>
+</footer>
+</div>
+<dialog id="capture-dialog" aria-labelledby="dialog-title">
+<form id="capture-form">
+<div class="dialog-heading">
+<h2 id="dialog-title">Make it yours.</h2>
+<button class="close" type="button" aria-label="Close capture form">×</button>
+</div><p class="form-intro">Preview your place on the screen. This demo does not connect a wallet or run content moderation.</p>
+<label for="nickname">Display name <span>30 characters max</span>
+</label>
+<input id="nickname" name="nickname" maxlength="30" required autocomplete="nickname" placeholder="Your name or alias">
+<label for="message">Your message <span>140 characters max</span>
+</label>
+<textarea id="message" name="message" maxlength="140" required rows="3" placeholder="What would you say to everyone?">
+</textarea>
+<label for="link">Your link <span>Optional · https://</span>
+</label>
+<input id="link" name="link" type="url" placeholder="https://example.com"><p class="form-error" id="form-error" role="alert"></p>
+<div class="form-summary"><span>Demo capture</span><b id="form-price">1 USDC</b>
+</div>
+<button class="primary" type="submit">Capture in demo <span aria-hidden="true">↗</span>
+</button><p class="small">No money moves. Your entry stays only in this browser session until refresh.</p>
+</form>
+</dialog>
+<div class="announcement" role="status" aria-live="polite" id="announcement">
+</div>
+</body></html>
