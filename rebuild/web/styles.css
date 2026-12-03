@@ -726,3 +726,59 @@ form .primary {
     bottom: 92px;
   }
 }
+
+/* The selected artwork stays uncropped; text has its own dark backing for contrast. */
+.screen {
+  position: relative;
+  overflow: hidden;
+}
+.king-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.screen-top, .screen-bottom {
+  position: relative;
+}
+.has-image .screen-top, .has-image .screen-bottom {
+  background: #0f0e12;
+  padding: 8px;
+}
+.has-image .screen-number {
+  display: none;
+}
+.has-image .screen-content h2, .has-image #king-message, .has-image #king-link {
+  background: #0f0e12;
+  padding: 8px 14px;
+}
+#image {
+  font-size: 14px;
+}
+#image::file-selector-button {
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  padding: 10px;
+  margin-right: 12px;
+  cursor: pointer;
+}
+#image-preview {
+  display: block;
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+  background: var(--screen);
+  margin: 12px 0;
+}
+.history-image {
+  display: block;
+  width: 100px;
+  height: 64px;
+  object-fit: contain;
+  background: var(--screen);
+  margin-top: 12px;
+}
+[hidden] {
+  display: none !important;
+}

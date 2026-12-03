@@ -1,3 +1,4 @@
+import { prepareImage } from './image.js';
 import { captureDemo, createDemoState } from './domain.js';
 
 const $ = (selector) => document.querySelector(selector);
@@ -6,6 +7,50 @@ const dialog = $('#capture-dialog');
 const form = $('#capture-form');
 let state = createDemoState();
 let opener;
+let draftImage = null;
+let imageVersion = 0;
+let imagePending = false;
+
+function showDraftImage(image) {
+  draftImage = image;
+  $('#image-preview-panel').hidden = !image;
+  if (image) $('#image-preview').src = image;
+  else $('#image-preview').removeAttribute('src');
+}
+
+$('#image').addEventListener('change', async (event) => {
+  // Ignore a slow previous decode if the user picks a different file or removes it.
+  const version = ++imageVersion;
+  const file = event.target.files[0];
+  showDraftImage(null);
+  $('#image-error').textContent = '';
+  imagePending = Boolean(file);
+  form.querySelector('[type="submit"]').disabled = imagePending;
+  if (!file) return;
+  try {
+    const image = await prepareImage(file);
+    if (version === imageVersion) showDraftImage(image);
+  } catch (error) {
+    if (version === imageVersion) {
+      $('#image-error').textContent = error.message;
+      $('#image').value = '';
+    }
+  } finally {
+    if (version === imageVersion) {
+      imagePending = false;
+      form.querySelector('[type="submit"]').disabled = false;
+    }
+  }
+});
+
+$('#remove-image').addEventListener('click', () => {
+  imageVersion++;
+  imagePending = false;
+  $('#image').value = '';
+  $('#image-error').textContent = '';
+  form.querySelector('[type="submit"]').disabled = false;
+  showDraftImage(null);
+});
 
 function closeForm() {
   dialog.close();
@@ -40,6 +85,14 @@ function renderHistory() {
     const message = document.createElement('p');
     message.textContent = capture.message;
     content.append(name, message);
+    if (capture.image) {
+      const thumbnail = document.createElement('img');
+      thumbnail.src = capture.image;
+      thumbnail.alt = `Image from ${capture.nickname}'s capture`;
+      thumbnail.className = 'history-image';
+      thumbnail.loading = 'lazy';
+      content.append(thumbnail);
+    }
     const amount = document.createElement('strong');
     amount.textContent = `${format(capture.amount)} USDC`;
     const status = document.createElement('span');
@@ -52,6 +105,12 @@ function renderHistory() {
 
 function render() {
   const king = state.captures.at(-1);
+  $('#king-image').hidden = !king.image;
+  $('#screen').classList.toggle('has-image', Boolean(king.image));
+  if (king.image) {
+    $('#king-image').src = king.image;
+    $('#king-image').alt = `Screen image chosen by ${king.nickname}`;
+  } else $('#king-image').removeAttribute('src');
   $('#king-name').textContent = king.nickname;
   $('#king-message').textContent = king.message;
   $('#king-link').hidden = !king.link;
@@ -74,7 +133,11 @@ function render() {
 form.addEventListener('submit', (event) => {
   event.preventDefault();
   try {
-    state = captureDemo(state, Object.fromEntries(new FormData(form)));
+    if (imagePending) return;
+    const next = captureDemo(state, Object.fromEntries(new FormData(form)));
+    // Attach the decoded local image to this record; later edits cannot change history.
+    next.captures.at(-1).image = draftImage;
+    state = next;
     render();
     closeForm();
     $('#announcement').textContent = `${state.captures.at(-1).nickname} is now on screen. Demo capture complete.`;

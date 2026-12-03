@@ -22,6 +22,7 @@
 <h1>One screen.<br>One king.</h1><p>Your name. Your message. Your moment.<br>Stay on screen until the next capture.</p>
 </div>
 <section aria-label="Current screen" id="screen" class="screen">
+<img id="king-image" class="king-image" alt="" hidden>
 <div class="screen-top"><span id="screen-label">THRONE AVAILABLE</span><span>KOTS / 001</span>
 </div>
 <div class="screen-content"><p class="screen-number" aria-hidden="true">01</p>
@@ -57,7 +58,7 @@
 <ol>
 <li><b>01</b>
 <div>
-<h3>Make it yours</h3><p>Add your name, a message and an optional link.</p>
+<h3>Make it yours</h3><p>Add your name, a message, an image and an optional link.</p>
 </div>
 </li>
 <li><b>02</b>
@@ -89,6 +90,14 @@
 </label>
 <textarea id="message" name="message" maxlength="140" required rows="3" placeholder="What would you say to everyone?">
 </textarea>
+<label for="image">Your image <span>Optional · JPG, PNG, WebP · max 5 MB</span></label>
+<input id="image" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="image-help image-error">
+<p id="image-help" class="small">Your image stays on this device. The full image is fitted on screen without cropping.</p>
+<p id="image-error" class="form-error" role="alert"></p>
+<div id="image-preview-panel" hidden>
+  <img id="image-preview" alt="Preview of your selected image">
+  <button id="remove-image" class="outline" type="button">Remove image</button>
+</div>
 <label for="link">Your link <span>Optional · https://</span>
 </label>
 <input id="link" name="link" type="url" placeholder="https://example.com"><p class="form-error" id="form-error" role="alert"></p>
